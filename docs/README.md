@@ -1,27 +1,39 @@
-# Documentation
+# PDF Extractor Pipeline: documentation
 
-This folder documents the repository. The code lives in `pdf_extractor`. The docs cover the design, the decisions and the requirements.
+The PDF Extractor Pipeline is a set of Python scripts in the `pdf_extractor` folder. The operator runs them in order to turn one accounting textbook PDF into raw and cleaned chapter text, one JSON summary per chapter, and one summary PDF. The main technologies are Python 3, PyMuPDF, `tiktoken`, the Anthropic SDK and `reportlab`.
 
-## Contents
+## The five pillars
 
-| Folder or file | What it holds |
-|----------------|---------------|
-| [architecture](architecture/README.md) | Architecture documentation in the arc42 structure, one file per section |
-| [adr](adr/README.md) | Architecture decision records, with an index and a template |
-| [requirements/traceability-matrix.md](requirements/traceability-matrix.md) | Requirements traceability matrix: each requirement, its design, code and tests |
+| # | Pillar | What it answers | Start here |
+|---|--------|-----------------|------------|
+| 1 | Docs as Code | How these docs are written, reviewed and kept current | [01-docs-as-code](01-docs-as-code/README.md) |
+| 2 | arc42 | The whole architecture, in 12 standard sections | [02-arc42](02-arc42/README.md) |
+| 3 | C4 model | Architecture diagrams: context, containers, components, code | [03-c4-model](03-c4-model/README.md) |
+| 4 | ADR (MADR) | Why each significant technical decision was made | [04-adr](04-adr/README.md) |
+| 5 | RTM | Requirement, design, code and test, and the gaps | [05-rtm](05-rtm/README.md) |
 
-## Docs as code
+## Where to start
 
-These rules apply to every change to this repository.
+| You are | Read |
+|---------|------|
+| New to the project | [arc42 §1 Introduction](02-arc42/01-introduction-and-goals.md), then [C4 Level 1](03-c4-model/01-system-context.md) and [Level 2](03-c4-model/02-container.md) |
+| About to change the code | [Docs as Code guide](01-docs-as-code/README.md) and [ADR index](04-adr/README.md) |
+| Reviewing or testing | [Traceability matrix](05-rtm/README.md) |
+| Running the pipeline | [arc42 §7 Deployment view](02-arc42/07-deployment-view.md) |
 
-- The docs live in the repository, next to the code. They are Markdown files with Mermaid diagrams. Mermaid renders on GitHub.
-- A change to the code that changes its design is made in the same pull request as the docs that describe it.
-- A new architectural decision gets a new ADR in [adr](adr/README.md). An accepted ADR is never rewritten. A decision that changes is superseded by a new ADR.
-- Each new requirement gets a row in [the traceability matrix](requirements/traceability-matrix.md).
-- Links between docs are relative. Paths in backticks must be real paths in the repository.
+## Other documentation
 
-## Reading order
+These files are outside `docs/`. They were written before this documentation and are not changed by it.
 
-1. [Architecture index](architecture/README.md) for the overall design.
-2. [ADR index](adr/README.md) for the reasons behind the main choices.
-3. [Traceability matrix](requirements/traceability-matrix.md) for what each requirement maps to in the code.
+- [`README.md`](../README.md): the pipeline overview in the repository root.
+- [`ARCHITECTURE.md`](../ARCHITECTURE.md): an earlier architecture note with a directory map.
+- [`CLAUDE.md`](../CLAUDE.md): notes for AI coding agents.
+- [`Instruction.md`](../Instruction.md): an earlier prompt file, kept as it is.
+- [`pdf_extractor/prompth.md`](../pdf_extractor/prompth.md): the manual chapter-summary prompt for Claude Sonnet 4.6.
+- [`pdf_extractor/chapters_summaries.md`](../pdf_extractor/chapters_summaries.md): a combined summary file that no script writes.
+
+## Status
+
+| Generated | Commit | Scope |
+|-----------|--------|-------|
+| 2026-12-06 | `01ccb1b` | Whole repository. The earlier docs layout was migrated to the five pillars |
